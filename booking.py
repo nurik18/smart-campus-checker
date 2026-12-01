@@ -18,7 +18,7 @@ def check_and_book_room(
     if duration_minutes <= 0:
         return False, "Invalid duration: duration must be greater than 0 minutes."
     if duration_minutes > 120:
-        return False, "Invalid duration."
+        return False, f"Invalid duration: booking cannot exceed 120 minutes (requested: {duration_minutes} min)."
 
     if room_id in blocked_rooms:
         return False, f"Room {room_id} is currently blocked and unavailable."
