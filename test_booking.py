@@ -71,5 +71,25 @@ class TestSmartCampusBooking(unittest.TestCase):
         self.assertTrue(ok)
 
 
+    def test_duration_121_rejected_with_clear_message(self):
+        snapshot = deepcopy(self.bookings)
+        ok, msg = check_and_book_room(
+            "102B", self.future_start, 121, self.bookings, self.blocked_rooms, self.now
+        )
+        self.assertFalse(ok)
+        self.assertIn("cannot exceed 120 minutes", msg)
+        self.assertIn("121", msg)
+        self.assertEqual(self.bookings, snapshot)
+
+    def test_duration_121_rejected_with_clear_message(self):
+        snapshot = deepcopy(self.bookings)
+        ok, msg = check_and_book_room(
+            "102B", self.future_start, 121, self.bookings, self.blocked_rooms, self.now
+        )
+        self.assertFalse(ok)
+        self.assertIn("cannot exceed 120 minutes", msg)
+        self.assertIn("121", msg)
+        self.assertEqual(self.bookings, snapshot)
+
 if __name__ == "__main__":
     unittest.main()
